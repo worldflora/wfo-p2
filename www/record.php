@@ -90,9 +90,7 @@ $sharing_body = "\nSee this entry about {$record->getFullNameStringPlain()} [{$r
                         aria-controls="offcanvasResponsive">Classification</button>
                 </div>
 
-                <div id="wfo-sharing-button">
-
-                    <button id="search_box_switch_button" class="btn btn-outline-secondary dropdown-toggle"
+                    <button id="wfo-sharing-button" class="btn btn-outline-secondary dropdown-toggle"
                         type="button" data-bs-toggle="dropdown" aria-expanded="false" data-bs-toggle="tooltip"
                         data-bs-placement="right" title="Click to share this page on social networks."><svg
                             xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
@@ -222,7 +220,6 @@ $sharing_body = "\nSee this entry about {$record->getFullNameStringPlain()} [{$r
                         </li>
 
                     </ul>
-                </div>
 
 
                 <?php
