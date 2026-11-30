@@ -3,7 +3,71 @@
 $wfo = $path_parts[0];
 
 $record = new TaxonRecord($wfo . '-' . WFO_DEFAULT_VERSION);
-$page_title = $record->getFullNameStringPlain();
+$page_title = "WFO: {$record->getFullNameStringPlain()} [{$record->getWfoId()}]";
+
+
+
+
+/*
+    Set up the open graph tags for a record page
+    these will be rendered in the header
+    They override the ones established in the index.php
+
+    <!-- Open Graph tags -->
+    <meta property="article:tag" content="open graph">
+    <meta property="article:tag" content="social media previews">
+    
+
+*/
+
+
+$open_graph_tags = array();
+$open_graph_tags[] = '<meta property="og:title" content="'. $page_title  .'">'; // same as the page title
+$open_graph_tags[] = '<meta property="og:type" content="article">'; // it is an article about the name/taxon
+
+// description depends on the role
+switch ($record->getRole()) {
+    case 'accepted':
+        $open_graph_tags[] = "<meta property=\"og:description\" content=\"Details of the plant {$record->getRank()} {$record->getFullNameStringPlain()}\">";
+        break;
+    case 'synonym':
+        $accepted_record =  new TaxonRecord($record->getAcceptedId());
+        $open_graph_tags[] = '<meta property="og:description" content="Details of the name '.  $record->getFullNameStringPlain()  .', a synonym of '. $accepted_record->getFullNameStringPlain() .'">';
+        break;
+    case 'unplaced':
+        $open_graph_tags[] = '<meta property="og:description" content="Details of the name '.  $record->getFullNameStringPlain()  .', an unplaced name in the World Flora Online.">';
+        break;
+    case 'deprecated':
+        $open_graph_tags[] = '<meta property="og:description" content="Details of '.  $record->getFullNameStringPlain()  .', a name deprecated in the World Flora Online.">';
+        break;
+}
+
+// url is the canonical one
+$open_graph_tags[] = "<meta property=\"og:url\" content=\"https://list.worldfloraonline.org/{$record->getWfoId()}\">";
+  
+// image is auto generated
+$open_graph_tags[] = '<meta property="og:image" content="https://'. $_SERVER['SERVER_NAME'] .'/'. $record->getWfoId() .'.png">';
+$open_graph_tags[] = '<meta property="og:image:width" content="1200">';
+$open_graph_tags[] = '<meta property="og:image:height" content="630">';
+
+// modified and published times for an article
+$open_graph_tags[] = "<meta property=\"article:published_time\" content=\"{$record->getClassificationCreatedDate()}\">";
+$open_graph_tags[] = "<meta property=\"article:modified_time\" content=\"{$record->getModifiedDate()}\">";
+$open_graph_tags[] = "<meta property=\"article:expiration_time\" content=\"{$record->getExpirationTime()}\">";
+
+// we think of 'section' of the publication being the family - not the section rank
+$family = $record->getFamily();
+if($family){
+    $open_graph_tags[] = "<meta property=\"article:section\" content=\"{$family->getNameString()}\">";
+}
+
+// authors
+foreach ($record->getExpertsUris() as $author_uri) {
+    $open_graph_tags[] = "<meta property=\"article:author\" content=\"{$author_uri}\">";
+}
+
+// just for twitter compatibility
+$open_graph_tags[] = '<meta name="twitter:card" content="summary_large_image">';
 
 require_once('../fragments/header.php');
 

@@ -312,7 +312,18 @@ class TaxonRecord{
         }else{
             return $path;
         }
+    }
 
+    /**
+     * This is so commonly asked for we may as well 
+     * implement it in the taxon object
+     */
+    public function getFamily(){
+        $anc = $this;
+        while($anc = $anc->getParent()){
+            if($anc->getRank() == 'family') return $anc;
+        }
+        return null;
     }
 
     public function getChildren($limit = -1, $offset = 0){
@@ -493,6 +504,28 @@ class TaxonRecord{
                 );
             }
 
+        }
+
+        return $experts;
+
+    }
+
+    /**
+     * Returns the TEN and any editors as 
+     * a list of just their URLs
+     */
+    public function getExpertsUris(){
+
+        $experts = array();
+
+        if(isset($this->solrDoc->ten_name_s)){
+            $experts[] = $this->solrDoc->ten_uri_s;
+        }
+
+        if(isset($this->solrDoc->editors_name_ss)){
+            for ($i=0; $i < count($this->solrDoc->editors_name_ss) ; $i++) { 
+                $experts[] = "https://orcid.org/{$this->solrDoc->editors_orcid_ss[$i]}";
+            }
         }
 
         return $experts;
@@ -1090,5 +1123,42 @@ class TaxonRecord{
         if(!isset($this->solrDoc->name_descendent_path)) return null;
         return $this->solrDoc->name_descendent_path;
     }
+
+
+    /** 
+     * The date the classification was created
+    */
+    public function getClassificationCreatedDate(){
+        if(!isset($this->solrDoc)) return null;
+        if(!isset($this->solrDoc->solr_import_dt)) return null;
+        return $this->solrDoc->solr_import_dt;
+    }
+
+    /** 
+     * The date the record was last indexed by fyllo
+    */
+    public function getModifiedDate(){
+        if(!isset($this->solrDoc)) return null;
+        if(!isset($this->solrDoc->fyllo_last_indexed_dt)) return null;
+        return $this->solrDoc->fyllo_last_indexed_dt;
+    }
+
+    /**
+     * The time it is expected to expire
+     *  - six months and a day from the last classification creation date
+     */
+    public function getExpirationTime(){
+        
+        // do nothing if we don't have a date to start with
+        if(!isset($this->solrDoc)) return null;
+        if(!isset($this->solrDoc->solr_import_dt)) return null;
+        
+        $expires = new DateTime($this->solrDoc->solr_import_dt);
+        $expires->add(DateInterval::createFromDateString('6 month'));
+        $expires->add(DateInterval::createFromDateString('1 day'));
+
+        return $expires->format('c');
+    }
+
 
 }

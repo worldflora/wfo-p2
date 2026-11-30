@@ -28,7 +28,17 @@
     <!-- FIXME: This is whilst in dev to prevent Google or Bing indexing the wrong URL -->
     <meta name="robots" content="noindex">
 
+
     <title><?php echo @$page_title ? $page_title : 'World Flora Online'; ?></title>
+
+    <!-- Open Graph Tags -->
+<?php
+    // write in the open graph tags. The default ones are set in index.php but they might be augmented or overwritten by other pages
+    foreach ($open_graph_tags as $tag) {
+        echo "\t{$tag}\n";
+    }
+?>
+
 </head>
 
 <body class="bg-body-secondary d-flex flex-column">

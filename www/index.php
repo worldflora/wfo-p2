@@ -24,14 +24,26 @@ if($path_parts[0] == 'data') return false;
 // images
 if(preg_match('/\.jpg$/i', $path)) return false;
 if(preg_match('/\.jpeg$/i', $path)) return false;
-if(preg_match('/\.png$/i', $path)) return false;
+if(preg_match('/\.png$/i', $path) && !preg_match('/^wfo-[0-9]{10}\.png/', $path_parts[0]))  return false;
 if(preg_match('/\.gif$/i', $path)) return false;
 
+// default open graph meta tags that may be over ridden by other pages - especially the record.php
+$open_graph_tags = array();
+$open_graph_tags[] = '<meta property="og:title" content="World Flora Online">';
+$open_graph_tags[] = '<meta property="og:type" content="website">';
+$open_graph_tags[] = '<meta property="og:description" content="An Online Flora of All Known Plants. Supporting the Global Strategy for Plant Conservation">';
+$open_graph_tags[] = '<meta property="og:image" content="https://'. $_SERVER['SERVER_NAME'] .'/images/open_graph_default.png">';
+$open_graph_tags[] = '<meta property="og:image:width" content="1200">';
+$open_graph_tags[] = '<meta property="og:image:height" content="630">';
+
 // other things are handled by specific scripts
-if(preg_match('/^wfo-[0-9]{10}/', $path_parts[0])){
+if(preg_match('/^wfo-[0-9]{10}$/', $path_parts[0])){
     // we are viewing a name or taxon
     BotGuard::check();
     require_once('record.php');
+}elseif( preg_match('/^wfo-[0-9]{10}\.png/', $path_parts[0]) ){
+    // no BotGuard for the card as we want everyone to render it.
+    require_once('open_graph_image.php');
 }elseif($path_parts[0] == 'search'){
     BotGuard::check();
     require_once('search.php');
