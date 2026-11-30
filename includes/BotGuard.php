@@ -72,11 +72,15 @@ class BotGuard{
             $url .= "?botguard=true";
         }
 
-        $text = 'Last ';
-        $text .= count($_SESSION['wfo-session-requests']);
-        $text .= ' requests took ';
-        $text .=  number_format(end($_SESSION['wfo-session-requests']) - $_SESSION['wfo-session-requests'][0], 0);
-        $text .= ' seconds';
+        if(WFO_BOTGUARD_ENABLED){
+            $text = 'Last ';
+            $text .= count($_SESSION['wfo-session-requests']);
+            $text .= ' requests took ';
+            $text .=  number_format(end($_SESSION['wfo-session-requests']) - $_SESSION['wfo-session-requests'][0], 0);
+            $text .= ' seconds';
+        }else{
+            $text = "BotGuard Disabled";
+        }
 
         return "<a href=\"{$url}\">{$text}</a>";
     }
