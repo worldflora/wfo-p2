@@ -28,22 +28,26 @@ $open_graph_tags[] = '<meta property="og:type" content="article">'; // it is an 
 // description depends on the role
 switch ($record->getRole()) {
     case 'accepted':
-        $open_graph_tags[] = "<meta property=\"og:description\" content=\"Details of the plant {$record->getRank()} {$record->getFullNameStringPlain()}\">";
+        $description = "Details of the plant {$record->getRank()} {$record->getFullNameStringPlain()}";
         break;
     case 'synonym':
         $accepted_record =  new TaxonRecord($record->getAcceptedId());
-        $open_graph_tags[] = '<meta property="og:description" content="Details of the name '.  $record->getFullNameStringPlain()  .', a synonym of '. $accepted_record->getFullNameStringPlain() .'">';
+        $description = "Details of the name {$record->getFullNameStringPlain()}, a synonym of {$accepted_record->getFullNameStringPlain()}";
         break;
     case 'unplaced':
-        $open_graph_tags[] = '<meta property="og:description" content="Details of the name '.  $record->getFullNameStringPlain()  .', an unplaced name in the World Flora Online.">';
+        $description = "Details of the name {$record->getFullNameStringPlain()}, an unplaced name in the World Flora Online.";
         break;
     case 'deprecated':
-        $open_graph_tags[] = '<meta property="og:description" content="Details of '.  $record->getFullNameStringPlain()  .', a name deprecated in the World Flora Online.">';
+        $description = "Details of {$record->getFullNameStringPlain()}, a name deprecated in the World Flora Online.";
         break;
 }
 
+$open_graph_tags[] = "<meta property=\"og:description\" content=\"{$description}\">";
+$open_graph_tags[] = "<meta name=\"description\" content=\"{$description}\">";
+
 // url is the canonical one
 $open_graph_tags[] = "<meta property=\"og:url\" content=\"https://list.worldfloraonline.org/{$record->getWfoId()}\">";
+$open_graph_tags[] = "<link rel=\"canonical\" href=\"https://list.worldfloraonline.org/{$record->getWfoId()}\" />";
   
 // image is auto generated
 $open_graph_tags[] = '<meta property="og:image" content="https://'. $_SERVER['SERVER_NAME'] .'/'. $record->getWfoId() .'.png">';
