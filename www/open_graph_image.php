@@ -68,7 +68,7 @@ imagettftext(
     40, // size in points
     0, // angle
     30, // x
-    620, // y
+    610, // y
     imagecolorallocate($im, 255, 255, 255), // colour
     $font, // font
     $wfo // the actual text
@@ -82,7 +82,7 @@ switch ($record->getRole()) {
             40, // size in points
             0, // angle
             875, // x
-            620, // y
+            610, // y
             imagecolorallocate($im, 255, 255, 255), // colour
             $font, // font
             "ACCEPTED" // the actual text
@@ -94,7 +94,7 @@ switch ($record->getRole()) {
             40, // size in points
             0, // angle
             890, // x
-            620, // y
+            610, // y
             imagecolorallocate($im, 255, 255, 255),
             $font, // font
             "SYNONYM" // the actual text
@@ -106,7 +106,7 @@ switch ($record->getRole()) {
             40, // size in points
             0, // angle
             875, // x
-            620, // y
+            610, // y
             imagecolorallocate($im, 255, 255, 255), // colour
             $font, // font
             "UNPLACED" // the actual text
@@ -118,7 +118,7 @@ switch ($record->getRole()) {
             40, // size in points
             0, // angle
             790, // x
-            620, // y
+            610, // y
             imagecolorallocate($im, 255, 255, 255),
             $font, // font
             "DEPRECATED" // the actual text

@@ -202,3 +202,7 @@ div.wfo-md{
    color: lightgray;
    text-decoration: none;
 }
+
+#wfo-sharing-button{
+    float:right;
+}
