@@ -108,7 +108,7 @@ $sharing_body = "\nSee this entry about {$record->getFullNameStringPlain()} [{$r
                         </svg> Share
                 
               </button>
-                <ul class="dropdown-menu">
+                <ul class="dropdown-menu" style="z-index: 100000;">
 
                     <!-- email -->
                     <?php 
@@ -219,7 +219,7 @@ $sharing_body = "\nSee this entry about {$record->getFullNameStringPlain()} [{$r
 
                     <!-- LinkedIn -->
                     <li><a class="dropdown-item icon-link"
-                            href="https://www.linkedin.com/sharing/share-offsite/?url=<?php echo urlencode($sharing_url) ?>"
+                            href="https://www.linkedin.com/sharing/share-offsite/?text=<?php echo urlencode($sharing_body) ?>"
                             target="sharing">
                             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
                                 class="bi bi-linkedin" viewBox="0 0 16 16">
