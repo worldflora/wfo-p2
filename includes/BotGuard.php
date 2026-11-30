@@ -15,6 +15,9 @@ class BotGuard{
      */
     public static function check(){
 
+        // just let them through if we are turned off
+        if(!WFO_BOTGUARD_ENABLED) return true;
+
         // if they don't have a start time or the start time is 
         // less than dwell time then render the waiting page
         if(

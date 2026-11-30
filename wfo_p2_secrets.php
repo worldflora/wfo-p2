@@ -14,3 +14,5 @@ $solr_password = '*****';
 
 // the name of the classification to be used
 $classification_version = '2026-06';
+
+$botguard_enabled = true;

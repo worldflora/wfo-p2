@@ -26,6 +26,7 @@ $pages_menu = array();
 if(!isset($system_message)) $system_message = null;
 
 // setting used by BotGuard to filter bad actors
+define('WFO_BOTGUARD_ENABLED', isset($botguard_enabled) ? $botguard_enabled : true); // Turn botguard on and off. Defaults to on if not overridden in secrets file
 define('WFO_BOTGUARD_DWELL_TIME', 5); // time in seconds to wait before being allowed access
 define('WFO_BOTGUARD_WINDOW_DURATION', 30); // duration of window we measure requests over
 define('WFO_BOTGUARD_MAXIMUM_REQUESTS', 10); // maximum number of requests during WFO_BOTGUARD_WINDOW_DURATION. Session is destroyed if this is exceeded.
