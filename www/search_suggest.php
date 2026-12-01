@@ -20,6 +20,7 @@ if(strlen($query_string) < 3) exit;
 
 $name = trim($query_string);
 $name = ucfirst($name); // all names start with an upper case letter
+$name = preg_replace('/[^A-Za-z ]/', '', $name); // we only allow letters and spaces
 $name = str_replace(' ', '\ ', $name);
 $name = $name . "*";
 

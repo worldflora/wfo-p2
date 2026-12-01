@@ -90,25 +90,28 @@ $sharing_body = "\nSee this entry about {$record->getFullNameStringPlain()} [{$r
                         aria-controls="offcanvasResponsive">Classification</button>
                 </div>
 
-                <button 
-                    
-                    id="wfo-sharing-button" 
-                    class="btn btn-outline-secondary dropdown-toggle" 
-                    type="button"
-                    data-bs-toggle="dropdown" 
-                    aria-expanded="false" 
-                    data-bs-toggle="tooltip"
-                    data-bs-placement="right"
+                <button id="wfo-sharing-button" class="btn btn-outline-secondary dropdown-toggle" type="button"
+                    data-bs-toggle="dropdown" aria-expanded="false" data-bs-toggle="tooltip" data-bs-placement="right"
                     title="Click to share this page on social networks.">
-                        
-                        <svg xmlns="http://www.w3.org/2000/svg"
-                            width="16" height="16" fill="currentColor" class="bi bi-share-fill" viewBox="0 0 16 16">
-                            <path
-                                d="M11 2.5a2.5 2.5 0 1 1 .603 1.628l-6.718 3.12a2.5 2.5 0 0 1 0 1.504l6.718 3.12a2.5 2.5 0 1 1-.488.876l-6.718-3.12a2.5 2.5 0 1 1 0-3.256l6.718-3.12A2.5 2.5 0 0 1 11 2.5" />
-                        </svg> Share
-                
-              </button>
+
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                        class="bi bi-share-fill" viewBox="0 0 16 16">
+                        <path
+                            d="M11 2.5a2.5 2.5 0 1 1 .603 1.628l-6.718 3.12a2.5 2.5 0 0 1 0 1.504l6.718 3.12a2.5 2.5 0 1 1-.488.876l-6.718-3.12a2.5 2.5 0 1 1 0-3.256l6.718-3.12A2.5 2.5 0 0 1 11 2.5" />
+                    </svg> Share
+
+                </button>
                 <ul class="dropdown-menu" style="z-index: 100000;">
+
+                <!-- copy link -->
+                <li><a class="dropdown-item icon-link" 
+                            onclick="navigator.clipboard.writeText('<?php echo $sharing_url; ?>'); return false;">
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-link" viewBox="0 0 16 16">
+  <path d="M6.354 5.5H4a3 3 0 0 0 0 6h3a3 3 0 0 0 2.83-4H9q-.13 0-.25.031A2 2 0 0 1 7 10.5H4a2 2 0 1 1 0-4h1.535c.218-.376.495-.714.82-1z"/>
+  <path d="M9 5.5a3 3 0 0 0-2.83 4h1.098A2 2 0 0 1 9 6.5h3a2 2 0 1 1 0 4h-1.535a4 4 0 0 1-.82 1H12a3 3 0 1 0 0-6z"/>
+</svg>
+                            Copy URL</a>
+                    </li>
 
                     <!-- email -->
                     <?php 
